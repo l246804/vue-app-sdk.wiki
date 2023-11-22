@@ -1,0 +1,84 @@
+更好的管理路由跳转后的滚动位置。
+
+> 该插件源于 `antfu` 的 [vue-router-better-scroller](https://www.npmjs.com/package/vue-router-better-scroller)，但由于其仅适合于移动端前进后退跳转，在 `PC` 端无法正常使用，这里基于源码开放了额外配置来同时满足 `PC` 端和移动端。
+
+## 安装方式
+
+```ts
+// sdk.ts
+import { createSDK, createScroller } from 'vue-app-sdk'
+
+export const SDK = createSDK({
+  plugins: [
+    createScroller({
+      // 设置需要记录滚动位置的选择器
+      selectors: {
+        window: true,
+        body: true,
+        '.scrollable': true,
+      },
+    }),
+  ],
+})
+```
+
+## 使用方式
+
+> 默认会自动注册路由后置守卫，在跳转后延迟更改记录的滚动位置，但若存在 `Transition` 动画时可能无法达到预期效果，需手动在页面动画进入前触发滚动！
+
+```html
+<!-- App.vue -->
+<script setup>
+import { nextTick } from 'vue'
+import { useAppSDK } from 'vue-app-sdk'
+
+const { routerScroller } = useAppSDK()
+function handleRouterScroll() {
+  // 动画进入时注入微任务触发滚动
+  nextTick(() => {
+    routerScroller.trigger()
+  })
+}
+</script>
+
+<template>
+  <RouterView v-slot="{ Component, route }">
+    <Transition
+      appear
+      name="fade-transform"
+      mode="out-in"
+      @before-enter="handleRouterScroll"
+    >
+      <Component :is="Component" />
+    </Transition>
+  </RouterView>
+</template>
+```
+
+## 移动端使用方式
+
+> 原始的 [vue-router-better-scroller](https://www.npmjs.com/package/vue-router-better-scroller) 会在前进页面时清空存在过的位置记录，后退时才会还原位置，由于修改了这一特性，若需使用可参考下面代码。
+
+```ts
+// sdk.ts
+import { createSDK, createScroller } from 'vue-app-sdk'
+
+export const sdk = createSDK({
+  plugins: [
+    createScroller({
+      // 设置需要记录滚动位置的选择器
+      selectors: {
+        window: true,
+        body: true,
+        '.scrollable': true,
+      },
+    }),
+  ],
+})
+
+sdk.hook('sdk:router:direction', (direction, to, from) => {
+  // 前进后退时删除目标页位置记录
+  const key = direction === 'forward' ? to.fullPath : from.fullPath
+  sdk.routerScroller.positions.delete(key)
+})
+```
