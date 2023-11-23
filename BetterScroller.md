@@ -85,16 +85,16 @@ import { useAppSDK } from 'vue-app-sdk'
 const { routerScroller } = useAppSDK()
 const enableTabs = ref(true)
 watch(enableTabs, (value) => {
-  // 如果开启了标签页功能则启动滚动器的自动记录模式
+  // 开启时启动滚动器的自动记录模式
   if (value) {
     routerScroller.enableAuto()
   }
   else {
-    // 禁用标签页功能时同步禁用滚动器自动记录模式，并清理掉所有的记录信息
+    // 关闭时禁用滚动器自动记录模式，并清理掉所有的记录信息
     routerScroller.disableAuto()
     routerScroller.positions.clear()
   }
-})
+}, { immediate: true })
 ```
 
 ## 移动端使用方式
