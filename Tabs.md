@@ -210,7 +210,7 @@ watch(enableTabs, (value) => {
     tabs.disableAuto()
     tabs.removeAll(true)
   }
-})
+}, { immediate: true })
 ```
 
 ## 清理缓存
