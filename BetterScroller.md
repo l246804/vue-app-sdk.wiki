@@ -55,6 +55,10 @@ function handleRouterScroll() {
 </template>
 ```
 
+## 搭配 `Tabs` 插件使用
+
+
+
 ## 移动端使用方式
 
 > 原始的 [vue-router-better-scroller](https://www.npmjs.com/package/vue-router-better-scroller) 会在前进页面时清空存在过的位置记录，后退时才会还原位置，由于修改了这一特性，若需使用可参考下面代码。
@@ -76,10 +80,9 @@ export const sdk = createSDK({
   ],
 })
 
-sdk.hook('sdk:router:direction', (direction, to, from) => {
-  // 前进后退时删除目标页位置记录
-  const key = direction === 'forward' ? to.fullPath : from.fullPath
-  sdk.routerScroller.positions.delete(key)
+sdk.hook('sdk:router:forward', (to) => {
+  // 前进时删除目标页位置记录
+  sdk.routerScroller.positions.delete(to.fullPath )
 })
 ```
 
