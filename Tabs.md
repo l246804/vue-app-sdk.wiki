@@ -197,6 +197,20 @@ import { ref, watch } from 'vue'
 import { useAppSDK } from 'vue-app-sdk'
 
 const { tabs } = useAppSDK()
+
+// 启用标签页变量
+const enableTabs = ref(true)
+watch(enableTabs, (value) => {
+  // 启用时开启标签页的自动收集模式
+  if (value) {
+    tabs.enableAuto()
+  }
+  else {
+    // 关闭时禁用标签页的自动收集模式并强制清理所有的标签页数据
+    tabs.disableAuto()
+    tabs.removeAll(true)
+  }
+})
 ```
 
 ## 清理缓存
