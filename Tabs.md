@@ -189,6 +189,16 @@ const { tabs } = useAppSDK()
 
 后面只需调整 `Tabs.vue` 组件结合 `TabsMoreButton.vue` 即可！
 
+## 动态开启标签页
+
+```ts
+// Main.vue
+import { ref, watch } from 'vue'
+import { useAppSDK } from 'vue-app-sdk'
+
+const { tabs } = useAppSDK()
+```
+
 ## 清理缓存
 
 注册 `AppSDK` 后会自动注册 `cleanup` 事件，也可通过下面代码手动清理。
