@@ -82,3 +82,12 @@ sdk.hook('sdk:router:direction', (direction, to, from) => {
   sdk.routerScroller.positions.delete(key)
 })
 ```
+
+## 清理缓存
+
+默认会在 `cleanup` 和 `backward` 时清理无效缓存记录，也可根据下方代码手动清理。
+
+```ts
+const route = useRoute()
+SDK.betterScroller.positions.delete(route.fullPath)
+```
