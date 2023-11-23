@@ -1,6 +1,6 @@
 更好的管理路由跳转后的滚动位置。
 
-> 该插件源于 `antfu` 的 [vue-router-better-scroller](https://www.npmjs.com/package/vue-router-better-scroller)，但由于其仅适合于移动端前进后退跳转，在 `PC` 端无法正常使用，这里基于源码开放了额外配置来同时满足 `PC` 端和移动端。
+> 该插件源于 `antfu` 的 [vue-router-better-scroller](https://www.npmjs.com/package/vue-router-better-scroller)，但由于其仅适合于移动端前进后退跳转，在 `PC` 端常见的中后台管理应用中无法正常使用，这里基于源码开放了额外配置来同时满足 `PC` 端和移动端。
 
 ## 安装方式
 
