@@ -57,7 +57,36 @@ function handleRouterScroll() {
 
 ## 搭配 `Tabs` 插件使用
 
+```ts
+// Tabs.vue
+import { useAppSDK } from 'vue-app-sdk'
 
+const { tabs, routerScroller, hooks } = useAppSDK()
+
+// 注册路由前进事件
+const unhook = hooks.hook('sdk:router:forward', (to) => {
+  const needRevertPos = tabs.pages.value.some(({ comparisonData }) => comparisonData.fullPath === to.fullPath)
+  // 如果没有相同路径的标签页意味着新开页签，删除掉旧的位置记录
+  if (!needRevertPos) routerScroller.positions.delete(to.fullPath)
+})
+// 组件卸载前关闭事件监听
+onBeforeUnmount(() => {
+  unhook()
+})
+```
+
+若存在动态开启标签页功能时，可搭配下面代码。
+
+```ts
+// Main.vue
+import { ref, watch } from 'vue'
+import { useAppSDK } from 'vue-app-sdk'
+
+const enableTabs = ref(true)
+watch(enableTabs, (value) => {
+  if (
+})
+```
 
 ## 移动端使用方式
 
@@ -80,9 +109,9 @@ export const sdk = createSDK({
   ],
 })
 
+// 插件默认注册了后退时删除来源页记录，这里仅注册前进时删除目标页记录
 sdk.hook('sdk:router:forward', (to) => {
-  // 前进时删除目标页位置记录
-  sdk.routerScroller.positions.delete(to.fullPath )
+  sdk.routerScroller.positions.delete(to.fullPath)
 })
 ```
 
