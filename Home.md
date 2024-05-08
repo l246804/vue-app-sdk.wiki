@@ -35,8 +35,8 @@ export const sdk = createAppSDK()
 sdk.use(
   // 注册转场动画插件
   createAnimation({
-    valueForward: 'forward',
-    valueBackward: 'backward',
+    forwardName: 'forward',
+    backwardName: 'backward',
   })
 )
 ```
