@@ -1,3 +1,5 @@
+# `vue-app-sdk`
+
 一款 `Vue` 应用软件开发工具集合，自身仅基于 `vue-router` 扩展不同应用场景下的通用功能，根据实际需求安装不同插件来满足各种场景下的敏捷开发。
 
 ## 安装
@@ -24,11 +26,12 @@ app.mount('#app')
 ## 扩展 SDK
 
 ```ts
-// modules/sdk.ts
+// plugins/sdk.ts
 // ...
-import { createAppSDK, createAnimation } from 'vue-app-sdk'
+import { createAnimation } from 'vue-app-sdk'
 
-const sdk = createAppSDK()
+export const sdk = createAppSDK()
+
 sdk.use(
   // 注册转场动画插件
   createAnimation({
