@@ -4,17 +4,14 @@
 
 ```ts
 // sdk.ts
-import { createFeatureAuth, createSDK } from 'vue-app-sdk'
+import { createAuth, createAppSDK } from 'vue-app-sdk'
 
-export const SDK = createSDK({
-  plugins: [
-    // 注册 AppSDK 时会自动注册 `v-auth` 指令，可通过传入 `directiveName` 更改指令名
-    createFeatureAuth({
-      // 传入用户的授权码列表
-      authList: () => ['add', 'edit'],
-    }),
-  ],
-})
+export const sdk = createAppSDK()
+
+sdk.use(
+  // 注册 AppSDK 时会自动注册 `v-auth` 指令，可通过传入 `directiveName` 更改指令名
+  createAuth()
+)
 ```
 
 ## 使用方式
@@ -22,15 +19,15 @@ export const SDK = createSDK({
 ```html
 <!-- Xxx.vue -->
 <script setup>
-import { useAppSDK } from 'vue-app-sdk'
+import { useAppSDK, AUTH_ID } from 'vue-app-sdk'
 
-const { featureAuth } = useAppSDK()
+const auth = useAppSDK().getPlugin(AUTH_ID)!
 
-// 若未注册 AppSDK 时可局部注册指令
-// const vAuth = featureAuth.directive
+// 动态设置拥有的权限编码
+auth.empower(['list.add', 'list.edit', 'list.delete'])
 
 function handleDelete() {
-  if (!featureAuth.hasAuth(['add', 'edit'], 'and')) {
+  if (!auth.hasAuth(['list.add', 'list.edit'], 'and')) {
     return alert('没有授权新增和编辑功能')
   }
   alert('删除成功')
@@ -39,9 +36,9 @@ function handleDelete() {
 
 <template>
   <div>
-    <button v-auth="'add'">新增</button>
-    <button v-auth="'edit'">修改</button>
-    <button v-auth:and="['add', 'edit']">删除</button>
+    <button v-auth="'list.add'">新增</button>
+    <button v-auth="'list.edit'">修改</button>
+    <button v-auth:and="['list.add', 'list.edit']">删除</button>
   </div>
 </template>
 ```
