@@ -4,9 +4,9 @@
 
 ```ts
 // sdk.ts
-import { createAnimation, createSDK } from 'vue-app-sdk'
+import { createAnimation, createAppSDK } from 'vue-app-sdk'
 
-export const sdk = createSDK()
+export const sdk = createAppSDK()
 
 sdk.use(
   createAnimation({
