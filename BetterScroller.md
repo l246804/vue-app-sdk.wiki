@@ -6,12 +6,12 @@
 
 ```ts
 // sdk.ts
-import { createAppSDK, createScroller } from 'vue-app-sdk'
+import { createAppSDK, createRouterScroller } from 'vue-app-sdk'
 
 export const sdk = createAppSDK()
 
 sdk.use(
-  createScroller({
+  createRouterScroller({
     // 设置需要记录滚动位置的选择器
     selectors: {
       window: true,
