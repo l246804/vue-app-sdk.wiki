@@ -32,16 +32,16 @@ const keepAlive = useAppSDK().getPlugin(KEEP_ALIVE_ID)!
 const showView = ref(true)
 function refreshPage() {
   const currentRoute = router.currentRoute.value
-  if (currentRoute) keepAlive.refresh(currentRoute)
+  let promise = nextTick()
+  if (currentRoute) {
+    promise = Promise.resolve(keepAlive.refresh(currentRoute)).then(() => nextTick())
+  }
 
   showView.value = false
-  nextTick(() => {
+  promise.then(() => {
     showView.value = true
   })
 }
-
-// 切换自动模式
-keepAlive.toggleAuto(false)
 </script>
 
 <template>
@@ -50,7 +50,7 @@ keepAlive.toggleAuto(false)
   </div>
   <div class="view-container">
     <RouterView v-slot="{ Component, route }">
-      <KeepAlive :include="keepAlive.names.value">
+      <KeepAlive :include="keepAlive.values">
         <Component
           :is="Component"
           v-if="showView"
@@ -69,5 +69,5 @@ keepAlive.toggleAuto(false)
 ```ts
 // ...
 
-SDK.keepAlive.clearCache()
+keepAlive.clear()
 ```
