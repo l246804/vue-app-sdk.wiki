@@ -4,19 +4,19 @@
 
 ```ts
 // sdk.ts
-import { createKeepAlive, createSDK } from 'vue-app-sdk'
+import { createKeepAlive, createAppSDK } from 'vue-app-sdk'
 
-export const SDK = createSDK({
-  plugins: [
-    createKeepAlive({
-      // 自动在路由前进后退时收集和清理缓存，默认开启
-      // 自动模式更适合移动端场景
-      autoCollectAndClean: true,
-      // 根据路由添加缓存前回调，返回假值将阻止添加
-      beforeRouteAdd: (route) => route.meta.isKeepAlive,
-    }),
-  ],
-})
+export const sdk = createAppSDK()
+
+sdk.use(
+  createKeepAlive({
+    // 自动在路由前进后退时收集和清理缓存，默认开启
+    // 自动模式更适合移动端场景
+    autoCollectAndClean: true,
+    // 根据路由添加缓存前回调，返回假值将阻止添加
+    beforeRouteAdd: (route) => route.meta.isKeepAlive,
+  })
+)
 ```
 
 ## 使用方式
@@ -24,15 +24,15 @@ export const SDK = createSDK({
 ```html
 <!-- App.vue -->
 <script setup>
-import { useAppSDK } from 'vue-app-sdk'
+import { useAppSDK, KEEP_ALIVE_ID } from 'vue-app-sdk'
 
-const { keepAlive } = useAppSDK()
+const keepAlive = useAppSDK().getPlugin(KEEP_ALIVE_ID)!
 
 // 刷新页面功能
 const showView = ref(true)
 function refreshPage() {
-  const currentRoute = router.currentRoute.value.matched.slice(-1)[0]
-  if (currentRoute) keepAlive.refreshRouteCache(currentRoute)
+  const currentRoute = router.currentRoute.value
+  if (currentRoute) keepAlive.refresh(currentRoute)
 
   showView.value = false
   nextTick(() => {
