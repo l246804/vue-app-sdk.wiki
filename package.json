@@ -7,14 +7,21 @@
   "scripts": {
     "plop": "plop",
     "lint": "eslint . --fix",
-    "cz": "cz"
+    "cz": "cz",
+    "gi": "gi",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^2",
+    "@commitlint/cli": "^19",
+    "@commitlint/config-conventional": "^19",
+    "@commitlint/types": "^19",
+    "@rhao/gen-index": "^0.2.1",
     "@rhao/plop-generators": "^1.2.7",
     "commitizen": "^4",
     "eslint": "^9",
     "git-cz": "^4",
+    "husky": "^9",
     "plop": "^4.0.1",
     "prettier": "^3"
   }

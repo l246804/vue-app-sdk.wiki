@@ -1,12 +1,10 @@
-## Auth
-
-### 功能清单
+## 功能清单
 
 - [x] 动态授权编码列表
 - [x] 指令式鉴权
 - [x] 函数式鉴权
 
-### API
+## API
 
 ```ts
 interface AuthOptions {
@@ -59,7 +57,7 @@ interface Auth {
 }
 ```
 
-### 初始化
+## 初始化
 
 ```ts
 // sdk.ts
@@ -75,11 +73,11 @@ sdk.use(
 )
 ```
 
-### 使用方式
+## 使用方式
 
 > 在调用 `sdk.cleanup()` 时自动清理授权的编码列表。
 
-#### 动态授权
+### 动态授权
 
 ```ts
 import { AUTH_ID, useAppSDK } from 'vue-app-sdk'
@@ -103,7 +101,7 @@ function getUserInfo() {
 }
 ```
 
-#### 指令式鉴权
+### 指令式鉴权
 
 ```html
 <!-- Xxx.vue -->
@@ -116,7 +114,7 @@ function getUserInfo() {
 </template>
 ```
 
-#### 函数式鉴权
+### 函数式鉴权
 
 ```html
 <!-- Xxx.vue -->

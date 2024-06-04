@@ -3,9 +3,9 @@
 ## 安装方式
 
 ```ts
-import { createSDK, createSSO } from 'vue-app-sdk'
+import { createAppSDK, createSSO } from 'vue-app-sdk'
 
-export const SDK = createSDK({
+export const SDK = createAppSDK({
   plugins: [
     createSSO({
       // 待验证参数列表

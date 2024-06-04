@@ -1,12 +1,10 @@
-## KeepAlive
-
-### 功能清单
+## 功能清单
 
 - [x] 自动收集缓存
 - [x] 定时清理缓存
 - [x] 缓存拦截器
 
-### API
+## API
 
 ```ts
 interface KeepAliveOptions {
@@ -121,7 +119,7 @@ interface KeepAlive {
 }
 ```
 
-### 初始化
+## 初始化
 
 ```ts
 // sdk.ts
@@ -139,11 +137,11 @@ sdk.use(
 )
 ```
 
-### 使用方式
+## 使用方式
 
 > 在调用 `sdk.cleanup()` 时自动清理缓存列表。
 
-#### 基础使用
+### 基础使用
 
 ```html
 <!-- App.vue -->
@@ -167,7 +165,7 @@ const keepAlive = useAppSDK().getPlugin(KEEP_ALIVE_ID)!
 </template>
 ```
 
-#### 刷新当前页
+### 刷新当前页
 
 ```html
 <script setup lang="ts">
@@ -205,7 +203,7 @@ function refreshCurrentPage() {
 </template>
 ```
 
-#### 定时清理
+### 定时清理
 
 > 常用于列表页，这类页面缓存需要被定期清理，以保证用户能及时获取到正确的列表数据。
 

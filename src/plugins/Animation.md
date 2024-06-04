@@ -1,10 +1,8 @@
-## Animation
-
-### 功能清单
+## 功能清单
 
 - [x] 动态切换路由动画名
 
-### API
+## API
 
 ```ts
 interface AnimationOptions {
@@ -88,7 +86,7 @@ interface Animation {
 }
 ```
 
-### 初始化
+## 初始化
 
 ```ts
 // sdk.ts
@@ -105,7 +103,7 @@ sdk.use(
 )
 ```
 
-### 使用方式
+## 使用方式
 
 > 在调用 `sdk.cleanup()` 时自动还原插件状态。
 

@@ -5,9 +5,9 @@
 ## 安装方式
 
 ```ts
-import { createSDK, createTabs } from 'vue-app-sdk'
+import { createAppSDK, createTabs } from 'vue-app-sdk'
 
-export const SDK = createSDK({
+export const SDK = createAppSDK({
   plugins: [
     createTabs({
       // 路由导航时自动收集标签页，

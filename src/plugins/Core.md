@@ -1,14 +1,12 @@
-## SDK Core
-
 `vue-app-sdk` 核心功能。
 
-### 功能清单
+## 功能清单
 
 - [x] 插件中心管理
 - [x] 全局事件中心管理
 - [x] 扩展路由器功能
 
-### API
+## API
 
 [Hookable 传送门](https://www.npmjs.com/package/hookable)
 
@@ -103,7 +101,7 @@ interface AppSDK extends Hookable {
 }
 ```
 
-### 初始化
+## 初始化
 
 ```ts
 // sdk.ts
@@ -129,7 +127,7 @@ app.use(sdk)
 app.mount('#app')
 ```
 
-### 扩展 SDK
+## 扩展 SDK
 
 ```ts
 // sdk.ts
@@ -149,9 +147,9 @@ sdk.use(
 )
 ```
 
-### 使用方式
+## 使用方式
 
-#### 获取 SDK 实例
+### 获取 SDK 实例
 
 - `useAppSDK`
 
@@ -217,11 +215,15 @@ removeHook()
 sdk.removeHooks('something-event')
 ```
 
-#### 路由扩展功能
+### 路由扩展功能
 
 [查看详情](plugins/Router.md)
 
-#### 插件开发
+## 集中清理
+
+`AppSDK` 内置了 `sdk:cleanup` 事件，通过调用 `sdk.cleanup()` 来通知插件进行缓存数据的清理，**清理的数据不得影响插件和应用的正常运行**。
+
+## 插件开发
 
 ```ts
 // myPlugin.ts
@@ -251,7 +253,3 @@ export class MyPlugin implements Plugin {
   }
 }
 ```
-
-#### 集中清理
-
-`AppSDK` 内置了 `sdk:cleanup` 事件，通过调用 `sdk.cleanup()` 来通知插件进行缓存数据的清理，**清理的数据不得影响插件和应用的正常运行**。

@@ -4,7 +4,7 @@
 
 ```ts
 // sdk.ts
-import { createPage, createSDK } from 'vue-app-sdk'
+import { createPage, createAppSDK } from 'vue-app-sdk'
 
 // 导入视图模块
 const modules = import.meta.glob([
@@ -24,7 +24,7 @@ export const Page = createPage({
   // ...
 })
 
-export const SDK = createSDK({
+export const SDK = createAppSDK({
   plugins: [Page],
 })
 ```
@@ -401,7 +401,7 @@ const breadcrumbList = computed(() => {
 
 function onBreadcrumbClick(item: PageMetadata, index: number) {
   // 如果是末级节点则跳过点击
-  if (index === breadcrumbList.value.length - 1) return 
+  if (index === breadcrumbList.value.length - 1) return
   // 直接使用 Page 提供的函数处理点击
   Page.handleMenuClick(item)
 }
@@ -509,8 +509,8 @@ export const localeText = createLocaleText(i18n)
 创建 `SDK` 时将 `Page.keepAliveOptions` 传入 `createKeepAlive()` 中。
 
 ```diff
-- import { createPage, createSDK } from 'vue-app-sdk'
-+ import { createPage, createKeepAlive, createSDK } from 'vue-app-sdk'
+- import { createPage, createAppSDK } from 'vue-app-sdk'
++ import { createPage, createKeepAlive, createAppSDK } from 'vue-app-sdk'
 
 // 由于区分了 `PC` 端和移动端数据，所以需单独暴露 Page 实例
 export const Page = createPage({
@@ -523,7 +523,7 @@ export const Page = createPage({
   // ...
 })
 
-export const SDK = createSDK({
+export const SDK = createAppSDK({
 -  plugins: [Page],
 +  plugins: [Page, createKeepAlive(Page.keepAliveOptions)],
 })
