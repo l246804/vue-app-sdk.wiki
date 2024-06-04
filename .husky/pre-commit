@@ -1,2 +1,3 @@
 npm run gi
-git add src/*
+git add src
+git add _Sidebar.md
