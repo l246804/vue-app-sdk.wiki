@@ -1,0 +1,21 @@
+{
+  "name": "vue-app-sdk-wiki",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "vue-app-sdk.wiki",
+  "author": "RayHao <https://github.com/l246804>",
+  "scripts": {
+    "plop": "plop",
+    "lint": "eslint . --fix",
+    "cz": "cz"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^2",
+    "@rhao/plop-generators": "^1.2.7",
+    "commitizen": "^4",
+    "eslint": "^9",
+    "git-cz": "^4",
+    "plop": "^4.0.1",
+    "prettier": "^3"
+  }
+}
