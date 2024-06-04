@@ -1,0 +1,5 @@
+- [Home](https://github.com/l246804/vue-app-sdk/wiki)
+- [Plugins](https://github.com/l246804/vue-app-sdk/wiki/Animation)
+  - [Animation](https://github.com/l246804/vue-app-sdk/wiki/Animation)
+  - [Auth](https://github.com/l246804/vue-app-sdk/wiki/Auth)
+  - [Core](https://github.com/l246804/vue-app-sdk/wiki/Core)
