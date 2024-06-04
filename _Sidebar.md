@@ -1,0 +1,3 @@
+- [Home](Home.md)
+- Plugins
+  - [Animation](plugins/Animation.md)
