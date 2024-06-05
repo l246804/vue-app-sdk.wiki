@@ -1,76 +1,168 @@
-提供单点登录辅助函数。
+## 功能清单
 
-## 安装方式
+- [x] 验证是否来源于 SSO
+- [x] 收集 SSO 参数
+- [x] 跳转至 SSO 页面
+
+## API
 
 ```ts
+interface SSOOptions {
+  /**
+   * 需要验证的参数列表，若存在多种情况可进行分组设置
+   * @example
+   * ```ts
+   * // 不分组配置
+   * createSSO({ verifyParams: ['token', { name: 'state', required: false }] })
+   *
+   * // 分组配置
+   * createSSO({
+   *   verifyParams: {
+   *     success: ['token', { name: 'state', required: false }],
+   *     error: ['error'],
+   *   }
+   * })
+   * ```
+   */
+  verifyParams: VerifyParamType[] | Record<string, VerifyParamType[]>
+  /**
+   * 获取单点登录地址
+   * @example
+   * ```ts
+   * import { template } from 'nice-fns'
+   *
+   * // 创建模板编译函数
+   * const compiled = template('http://127.0.0.1:3000/login?redirect={{redirectUri}}', {
+   *   // 解析 `{{}}`，用于替换实际数据
+   *   interpolate: /\{\{([\s\S]+?)\}\}/g
+   * })
+   *
+   * const sso = createSSO({
+   *   // 传入重定向地址以获取 SSO 地址
+   *   resolveSSOUri: (redirectUri) => compiled({ redirectUri })
+   * })
+   * ```
+   */
+  resolveSSOUri: (redirectUri: string) => string
+}
+
+interface SSO {
+  /**
+   * 插件 ID
+   */
+  id: PluginID<SSO>
+
+  /**
+   * 配置项
+   */
+  options: SSOOptions
+
+  /**
+   * 验证路由是否来源于单点登录
+   * @param route 路由
+   *
+   * @example
+   * ```ts
+   * router.beforeEach((to) => {
+   *   if (sso.isFromSSO(to)) {
+   *     console.log('来源于 SSO')
+   *   }
+   * })
+   * ```
+   */
+  isFromSSO: (route: RouteLocationNormalized) => boolean
+
+  /**
+   * 获取验证参数
+   * @param route 路由
+   *
+   * @example
+   * ```ts
+   * router.beforeEach((to) => {
+   *   if (sso.isFromSSO(to)) {
+   *     const [groupKey, params] = sso.getVerifyParams(to)
+   *     console.log('验证分组：', groupKey)
+   *     console.log('SSO 参数：', params)
+   *   }
+   * })
+   * ```
+   */
+  getVerifyParams: <T = LocationQuery>(route: RouteLocationNormalized) => [groupKey: string, params: T]
+
+  /**
+   * 跳转至单点登录页
+   */
+  gotoSSO: () => void
+
+  /**
+   * 插件安装
+   */
+  install: () => void
+}
+```
+
+## 初始化
+
+```ts
+// sdk.ts
 import { createAppSDK, createSSO } from 'vue-app-sdk'
 
-export const SDK = createAppSDK({
-  plugins: [
-    createSSO({
-      // 待验证参数列表
-      verifyParams: ['access_token'],
+export const sdk = createAppSDK()
 
-      // 待验证参数长度，默认为：new Set(verifyParams).size
-      // verifyLength: 1,
+sdk.use(
+  createSSO({
+    // 验证参数
+    verifyParams: {
+      // 成功分组，必须验证 `token` 是否存在
+      success: ['token', { name: 'state', required: false }],
+      // 失败分组，必须验证 `error` 是否存在
+      error: ['error']
+    },
 
-      // 获取 SSO 资源地址
-      resolveSSOUri: (redirectUri) => `https://xxx.com?redirect_uri=${redirectUri}`,
-
-      // 识别认证结果，默认为：() => ({ error: false, data: '' })
-      identifyResult: (params) => {
-        return {
-          error: false,
-          data: params.access_token
-        }
-      },
-    }),
-  ],
-})
+    // 获取 SSO 地址
+    resolveSSOUri: (redirectUri) => `http://127.0.0.1:3000/login?redirect_uri=${redirectUri}`,
+  }),
+)
 ```
 
 ## 使用方式
 
-> SSO 的验证和处理推荐在 `vue-router` 的前置守卫中处理。
+> 推荐搭配 `vue-router` 的前置守卫使用！
 
 ```ts
-// router/index.ts
-import { SDK } from '@/plugins/sdk'
+// router.ts
 
 // ...
 
-router.beforeEach(async (to, from, next) => {
-  // ...
+router.beforeEach(async (to, from) => {
+  // 判断是否来源于 SSO
+  if (sso.isFromSSO(to)) {
+    // 获取验证参数
+    const [groupKey, params] = sso.getVerifyParams(to)
 
-  if (SDK.sso.isFromSSO(to)) {
-    // data 为 identifyResult 中识别的数据
-    const { error, data, params } = SDK.sso.verifyResult(to)
-    if (error) {
-      alert(data || '授权失败')
-      // 重新前往 SSO 授权页
-      SDK.sso.gotoSSO()
-      return Promise.reject(new Error(data || 'Authorization error'))
+    // 认证失败
+    if (groupKey === 'error') {
+      // 清理令牌缓存
+      token.clear()
+      // 提示错误信息
+      alert(params.error as string)
+      // 前往 SSO 页面认证
+      sso.gotoSSO()
+      return false
     }
+    // 认证成功
     else {
-      localStorage.setItem('accessToken', params.access_token)
-      return next({ path: '/', replace: true })
+      // 设置访问令牌
+      token.set('accessToken', params.token, { format: 'jwt' })
+      // 重定向至首页
+      return { path: '/home', replace: true }
     }
   }
 
-  if (!localStorage.getItem('accessToken')) {
+  // 没有访问令牌时前往 SSO
+  if (!token.has('accessToken')) {
     alert('无权访问')
-    return SDK.sso.gotoSSO()
+    return sso.gotoSSO()
   }
-
-  // 如果目标路径是根路径则跳转至首页
-  if (to.path === '/') {
-    return next({
-      name: 'home',
-      path: '/home',
-      replace: true
-    })
-  }
-
-  return next()
 })
 ```
