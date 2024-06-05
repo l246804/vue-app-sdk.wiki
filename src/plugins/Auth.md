@@ -6,6 +6,8 @@
 
 ## API
 
+### 配置项
+
 ```ts
 interface AuthOptions {
   /**
@@ -14,7 +16,11 @@ interface AuthOptions {
    */
   directiveName?: string
 }
+```
 
+### 实例
+
+```ts
 interface Auth {
   /**
    * 插件 ID

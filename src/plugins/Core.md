@@ -8,7 +8,7 @@
 
 ## API
 
-[Hookable 传送门](https://www.npmjs.com/package/hookable)
+### 配置项
 
 ```ts
 interface AppSDKOptions {
@@ -17,7 +17,15 @@ interface AppSDKOptions {
    */
   router?: RouterOptions
 }
+```
 
+### Hookable
+
+[Hookable 传送门](https://www.npmjs.com/package/hookable)
+
+### 实例
+
+```ts
 interface AppSDK extends Hookable {
   /**
    * 配置项

@@ -4,6 +4,8 @@
 
 ## API
 
+### 配置项
+
 ```ts
 interface AnimationOptions {
   /**
@@ -17,7 +19,11 @@ interface AnimationOptions {
    */
   backwardName?: MaybeRefOrGetter<string>
 }
+```
 
+### 实例
+
+```ts
 interface Animation {
   /**
    * 插件 ID

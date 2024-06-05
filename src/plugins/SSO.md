@@ -6,6 +6,8 @@
 
 ## API
 
+### 配置项
+
 ```ts
 interface SSOOptions {
   /**
@@ -45,7 +47,11 @@ interface SSOOptions {
    */
   resolveSSOUri: (redirectUri: string) => string
 }
+```
 
+### 实例
+
+```ts
 interface SSO {
   /**
    * 插件 ID

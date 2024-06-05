@@ -6,6 +6,8 @@
 
 ## API
 
+### 配置项
+
 ```ts
 interface KeepAliveOptions {
   /**
@@ -29,7 +31,11 @@ interface KeepAliveOptions {
    */
   staleTime?: number
 }
+```
 
+### 实例
+
+```ts
 interface KeepAlive {
   /**
    * 插件 ID
@@ -150,7 +156,7 @@ sdk.use(
 
 > 在调用 `sdk.cleanup()` 时自动清理缓存列表。
 
-### 基础使用
+### 基础用法
 
 ```html
 <!-- App.vue -->

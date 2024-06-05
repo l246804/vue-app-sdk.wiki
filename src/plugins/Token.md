@@ -5,8 +5,10 @@
 
 ## API
 
+### 配置项
+
 ```ts
-interface TokenProfile {
+interface TokenOptions {
   /**
    * Window 对象
    * @default window
@@ -41,7 +43,11 @@ interface TokenProfile {
    */
   jwtPrefix?: string
 }
+```
 
+### 实例
+
+```ts
 interface Token {
   /**
    * 插件 ID

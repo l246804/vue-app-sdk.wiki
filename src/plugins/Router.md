@@ -5,6 +5,8 @@
 
 ## API
 
+### 配置项
+
 ```ts
 interface RouterOptions {
   /**
