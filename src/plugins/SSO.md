@@ -135,6 +135,8 @@ sdk.use(
 // ...
 
 router.beforeEach(async (to, from) => {
+  const sso = sdk.getPlugin(SSO_ID)!
+
   // 判断是否来源于 SSO
   if (sso.isFromSSO(to)) {
     // 获取验证参数
