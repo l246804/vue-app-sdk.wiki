@@ -4,7 +4,7 @@
 
 ```ts
 // sdk.ts
-import { createPage, createAppSDK } from 'vue-app-sdk'
+import { createAppSDK, createPage } from 'vue-app-sdk'
 
 // 导入视图模块
 const modules = import.meta.glob([
@@ -259,7 +259,8 @@ router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
   // 动态更改页面标题
-  if (to.meta.title) document.title = to.meta.title
+  if (to.meta.title)
+    document.title = to.meta.title
 
   // 没有授权页面时请求数据并挂载动态路由
   if (!authStore.authPages.length) {

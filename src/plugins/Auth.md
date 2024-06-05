@@ -40,6 +40,16 @@ interface Auth {
   /**
    * 授权
    * @param list 编码列表
+   *
+   * @example
+   * ```ts
+   * // 设置用户权限编码列表
+   * fetchUser().then((user) => auth.empower(user.permissions))
+   *
+   * function fetchUser() {
+   *   return Promise.resolve({ id: 1, name: 'admin', permissions: ['list:add', 'list:edit'] })
+   * }
+   * ```
    */
   empower: (list: string[] | '*') => void
 
@@ -47,6 +57,18 @@ interface Auth {
    * 鉴权
    * @param codes 编码列表
    * @param op 操作符，默认 'or'
+   *
+   * @example
+   * ```ts
+   * // 单功能鉴权
+   * auth.verify('list:add')
+   *
+   * // 多功能鉴权，满足单一功能编码
+   * auth.verify(['list:add', 'list:edit'], 'or')
+   *
+   * // 多功能鉴权，需同时满足所有功能编码
+   * auth.verify(['list:add', 'list:edit'], 'and')
+   * ```
    */
   verify: (codes: MaybeArray<string>, op?: 'and' | 'or') => boolean
 

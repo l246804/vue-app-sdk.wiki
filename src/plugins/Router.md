@@ -8,6 +8,11 @@
 ```ts
 interface RouterOptions {
   /**
+   * Window 对象
+   * @default window
+   */
+  window?: Window
+  /**
    * 是否持久化详情记录，开启后会将 `detailsRecord` 存储在 `storage` 中，防止刷新丢失
    *
    * ***注意：持久化后会缓存每次导航的详情信息，默认只在导航后退时清理旧导航信息，也可手动执行 `router.clearDetails()` 清理全部缓存。***

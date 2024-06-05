@@ -47,18 +47,37 @@ interface AppSDK extends Hookable {
   /**
    * 注册插件
    * @param plugin 插件
+   *
+   * @example
+   * ```ts
+   * sdk.use(Plugin1).use(Plugin2)
+   * ```
    */
   use: (plugin: Plugin) => AppSDK
 
   /**
    * 根据插件 ID 获取插件实例
    * @param id 插件 ID
+   *
+   * @example
+   * ```ts
+   * const Plugin1 = sdk.getPlugin(Plugin1ID)!
+   * Plugin1.run()
+   * ```
    */
   getPlugin: (id: string | PluginID) => Plugin | undefined
 
   /**
    * 根据插件 ID 列表获取插件实例列表
    * @param ids 插件 ID 列表
+   *
+   * @example
+   * ```ts
+   * const [Plugin1, Plugin2] = sdk.getPlugins(Plugin1ID, Plugin2ID)
+   *
+   * Plugin1?.run()
+   * Plugin2?.test()
+   * ```
    */
   getPlugins: (...ids: (string | PluginID)[]) => (Plugin | undefined)[]
 

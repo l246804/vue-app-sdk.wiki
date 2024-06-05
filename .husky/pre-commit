@@ -1,3 +1,8 @@
+echo "代码修复中..."
+npm run lint
+
+echo "代码生成中..."
 npm run gi
+
+echo "文件提交中..."
 git add src
-git add _Sidebar.md

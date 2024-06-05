@@ -14,8 +14,8 @@ sdk.use(
   createRouterScroller({
     // 设置需要记录滚动位置的选择器
     selectors: {
-      window: true,
-      body: true,
+      'window': true,
+      'body': true,
       '.scrollable': true,
     },
   })

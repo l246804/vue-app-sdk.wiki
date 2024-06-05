@@ -87,19 +87,28 @@ interface KeepAlive {
    * 添加路由缓存
    * @param name 需要缓存的路由组件名称
    */
-  add: ((name: string) => void) & ((route: LoadableRoute) => Promise<void>)
+  add: {
+    (name: string): void
+    (route: LoadableRoute): Promise<void>
+  }
 
   /**
    * 移除路由缓存
    * @param name 需要移除的路由组件名称
    */
-  remove: ((name: string) => void) & ((route: LoadableRoute) => Promise<void>)
+  remove: {
+    (name: string): void
+    (route: LoadableRoute): Promise<void>
+  }
 
   /**
    * 刷新路由缓存
    * @param name 需要刷新的路由组件名称
    */
-  refresh: ((name: string) => void) & ((route: LoadableRoute) => Promise<void>)
+  refresh: {
+    (name: string): void
+    (route: LoadableRoute): Promise<void>
+  }
 
   /**
    * 清空缓存列表
