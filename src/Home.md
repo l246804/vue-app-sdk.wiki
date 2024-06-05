@@ -16,4 +16,5 @@ pnpm add vue vue-router vue-app-sdk
 
 ## 使用方式
 
-参考各插件最新文档。
+- ### [插件列表](https://github.com/l246804/vue-app-sdk/wiki/Plugins)
+- ### [迁移指南](https://github.com/l246804/vue-app-sdk/wiki/Migrates)
