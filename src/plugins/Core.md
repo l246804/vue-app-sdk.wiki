@@ -248,7 +248,7 @@ sdk.removeHooks('something-event')
 
 ## 集中清理
 
-`AppSDK` 内置了 `sdk:cleanup` 事件，通过调用 `sdk.cleanup()` 来通知插件进行缓存数据的清理，**清理的数据不得影响插件和应用的正常运行**。
+`AppSDK` 内置了 `sdk:cleanup` 事件，通过调用 `sdk.cleanup()` 来通知插件进行缓存数据的清理，**清理的数据不得影响插件和应用的正常运行**，常用于**退出登录**时调用。
 
 ## 插件开发
 

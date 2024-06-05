@@ -234,9 +234,11 @@ const [tabs, routerScroller] = useAppSDK().getPlugins(TABS_ID, ROUTER_SCROLLER_I
 const enableTabs = ref(true)
 
 watch(enableTabs, (value) => {
-  // 开启时关闭滚动器的后退滚动
   if (value) {
+    // 开启时关闭滚动器的后退滚动
     routerScroller!.options.scrollOnlyBackward = false
+
+    // 启用时开启标签页的自动收集模式
     tabs!.enableAuto()
   }
   else {
@@ -244,6 +246,7 @@ watch(enableTabs, (value) => {
     routerScroller!.options.scrollOnlyBackward = true
     routerScroller!.positions.clear()
 
+    // 关闭时禁用标签页的自动收集模式并强制清理所有的标签页数据
     tabs!.disableAuto()
     tabs!.removeAll(true)
   }
