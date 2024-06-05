@@ -244,7 +244,7 @@ sdk.removeHooks('something-event')
 
 ### 路由扩展功能
 
-[查看详情](plugins/Router.md)
+[查看详情](Router)
 
 ## 集中清理
 

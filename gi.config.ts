@@ -18,7 +18,7 @@ export default defineConfig({
       outFile: '../Plugins.md',
       onlyFiles: true,
       genCode: (module) => {
-        return `- ### [${module}](https://github.com/l246804/vue-app-sdk/wiki/${module})`
+        return `- ### [${module}](${module})`
       },
       hooks: {
         contentGenerated(content, ctx) {
@@ -32,7 +32,7 @@ export default defineConfig({
       outFile: '../Migrates.md',
       onlyFiles: true,
       genCode: (module) => {
-        return `- ### [${module}](https://github.com/l246804/vue-app-sdk/wiki/${module})`
+        return `- ### [${module}](${module})`
       },
       hooks: {
         pathsResolved(paths, ctx) {
@@ -51,7 +51,7 @@ export default defineConfig({
         const arr = module.split('/')
         const level = arr.length - 1
         const name = arr.at(-1)!
-        return `${Array(level).fill('  ')}- ##${Array(level).fill('#')} [${name}](https://github.com/l246804/vue-app-sdk/wiki/${name})`
+        return `${Array(level).fill('  ')}- ##${Array(level).fill('#')} [${name}](${name})`
       },
       hooks: {
         pathsResolved(paths, ctx) {
