@@ -33,7 +33,7 @@ interface TabsOptions {
   storageKey?: string
   /**
    * 相同路由不同参数时处理标签页的模式
-   * - `normal`: 正常模式，会打开相同路由不同参数的标签页
+   * - `normal`: 普通模式，会打开相同路由不同参数的标签页
    * - `replace`: 替换模式，会先替换旧标签页为新标签页并激活
    * @default 'normal'
    */
@@ -352,9 +352,9 @@ sdk.use(
 
 > 在调用 `sdk.cleanup()` 时自动清理标签页缓存。
 
-> 这里使用 `ElementPlus` 进行开发示范，其他组件库同理。
-
 ### 标签页渲染
+
+这里使用 `ElementPlus` 进行开发示范，其他组件库同理。
 
 ```html
 <!-- layout/components/Tabs.vue -->
@@ -418,6 +418,8 @@ function handleTabClick(tabItem: TabsPaneContext) {
 ```
 
 ### 标签页操作
+
+这里使用 `ElementPlus` 进行开发示范，其他组件库同理。
 
 ```html
 <!-- layout/components/TabsMoreButton.vue -->

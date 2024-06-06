@@ -31,7 +31,7 @@ interface TokenOptions {
   storageKey?: string
   /**
    * 访问令牌格式
-   * - `normal`: 默认格式，`resolve()` 存储即所得
+   * - `normal`: 普通格式，`resolve()` 存储即所得
    * - `jwt`: JWT(JSON Web Token) 格式，`resolve()` 返回 `toJWT()` 格式
    *
    * @default 'normal'
@@ -156,7 +156,7 @@ interface Token {
    * @param key 令牌键
    * @example
    * ```ts
-   * // 默认格式
+   * // 普通格式
    * const token = createToken()
    * token.set('accessToken', 'abcdefg')
    * token.resolve() // 'abcdefg'
@@ -198,7 +198,7 @@ export const sdk = createAppSDK()
 sdk.use(
   createToken({
     // `accessToken` 格式
-    // - `normal`: 默认格式，`resolve()` 存储即所得
+    // - `normal`: 普通格式，`resolve()` 存储即所得
     // - `jwt`: JWT(JSON Web Token) 格式，`resolve()` 返回 `toJWT()` 格式
     format: 'jwt',
 
