@@ -105,12 +105,12 @@ router.back()
 
 ### 跳转时传递数据
 
-> 常用于平级跳转时传递数据，支持各种复杂类型数据传递，但出于性能考虑仍不建议传递过大的数据量！
+> 常用于平级跳转时传递数据，支持任意类型数据传递，开启缓存时仅支持缓存 JS 基础数据类型以及 `Array`、`Object` 类型数据！
 
 ```ts
 // list.vue
 import { useRouter } from 'vue-router'
-import { useRouteDetails } from 'vue-app-sdk'
+import { useRouteDetails, watchDetails } from 'vue-app-sdk'
 
 const router = useRouter()
 function gotoDetailPage() {
@@ -120,6 +120,13 @@ function gotoDetailPage() {
 const details = useRouteDetails<{ refreshTable?: boolean }>()
 // 持续监听详情页传过来的消息
 watch(() => details.data, (data) => {
+  // 若详情页通知需要刷新表格则刷新
+  if (details.from.path === '/Detail' && data.refreshTable)
+    refreshTable()
+})
+
+// v3.4 新增 watchDetails，用于监听指定页面回传数据
+watchDetails<{ refreshTable?: boolean }>('/Detail', (data) => {
   // 若详情页通知需要刷新表格则刷新
   if (data.refreshTable)
     refreshTable()

@@ -21,7 +21,7 @@ interface AppSDKOptions {
 
 ### Hookable
 
-[Hookable 传送门](https://www.npmjs.com/package/hookable)
+[Hookable 传送门](https://www.npmjs.com/package/easy-hookable)
 
 ### 实例
 

@@ -278,11 +278,27 @@ interface Page {
   ) => RouteRecordRaw
 
   /**
-   * 获取页面元数据设置的外链地址，设为假值时返回空字符串
+   * 获取页面元数据设置的外链地址
    * @param page 页面元数据
+   * @param selfLink 获取自身的外链地址（等同于 `page.link=true`）
    * @returns 外链地址
+   *
+   * @example
+   * ```ts
+   * resolveLink({ path: '/test', name: 'test', link: true })
+   * // => '/test'
+   *
+   * resolveLink({ path: '/test', name: 'test', link: '//www.test.com' })
+   * // => '//www.test.com'
+   *
+   * resolveLink({ path: '/test', name: 'test' })
+   * // => ''
+   *
+   * resolveLink({ path: '/test/:id', name: 'test', routeParams: { id: 1 } }, true)
+   * // => '/test/1'
+   * ```
    */
-  resolveLink: (page: PageMetadata) => string
+  resolveLink: (page: PageMetadata, selfLink?: boolean) => string
 
   /**
    * 处理菜单点击，设置 `link` 时将会在客户端新标签页打开指定路由页或网站，
@@ -775,12 +791,12 @@ export const i18n = createI18n({
 })
 
 /**
- * 根据 i18n 实例创建本地翻译函数，用于处理动态国际化文本
+ * 根据默认语言创建本地翻译函数，用于处理动态国际化文本
  *
  * @example
  * ```ts
  * // locale.ts
- * export const translateText = createTranslator(i18n)
+ * export const translateText = createTranslator(() => i18n.value.locale.value)
  *
  * // menu.ts
  * const menu = { title: '菜单' }

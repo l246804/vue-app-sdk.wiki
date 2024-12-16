@@ -52,7 +52,7 @@ interface TabsOptions {
    * 页面元数据转为标签页属性
    * @param data 页面元数据
    */
-  rawPageToTabPage?: (data: PageMetadata) => Omit<TabPage, 'id' | 'fullPath' | 'componentName'>
+  rawPageToTabPage?: (data: TabsRawPage) => Omit<TabPage, 'id' | 'fullPath' | 'componentName'>
   /**
    * 是否为有效的页面元数据，指可以被转为标签页的元数据
    * @param data 页面元数据
@@ -69,11 +69,11 @@ interface TabsOptions {
    * })
    * ```
    */
-  isValidRawPage?: (data: PageMetadata) => boolean
+  isValidRawPage?: (data: TabsRawPage) => boolean
   /**
    * 根据页面元数据添加标签页前的回调处理，若返回假值则取消添加
    */
-  beforeAdd?: (page: PageMetadata) => Awaitable<void | boolean>
+  beforeAdd?: (page: TabsRawPage) => Awaitable<void | boolean>
   /**
    * `mode` 设为 `replace` 时，替换标签页前的回调处理，根据返回结果进行处理
    */
@@ -106,12 +106,12 @@ interface Tabs {
   /**
    * 页面元数据转为标签页属性
    */
-  readonly rawPageToTabPage: (data: PageMetadata) => Omit<TabPage, 'fullPath' | 'id' | 'componentName'>
+  readonly rawPageToTabPage: (data: TabsRawPage) => Omit<TabPage, 'fullPath' | 'id' | 'componentName'>
 
   /**
    * 是否为有效的页面元数据
    */
-  readonly isValidRawPage: (data: PageMetadata) => boolean
+  readonly isValidRawPage: (data: TabsRawPage) => boolean
 
   /**
    * 标签页列表
@@ -174,7 +174,7 @@ interface Tabs {
    * 根据页面元数据列表设置固定标签页列表
    * @param data 页面元数据列表
    */
-  setAffixTabPagesByRawPages: (data: PageMetadata[]) => void
+  setAffixTabPagesByRawPages: (data: TabsRawPage[]) => void
 
   /**
    * 更新标签页
@@ -199,7 +199,7 @@ interface Tabs {
    * 根据页面元数据更新标签页列表
    * @param data 页面元数据列表或映射
    */
-  updateTabPagesByRawPages: (data: PageMetadata[] | Record<string, PageMetadata | undefined>) => void
+  updateTabPagesByRawPages: (data: TabsRawPage[] | Record<string, TabsRawPage | undefined>) => void
 
   /**
    * 获取标签页 ID
