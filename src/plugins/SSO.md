@@ -96,6 +96,30 @@ interface SSO {
   getVerifyParams: <T = LocationQuery>(route: RouteLocationNormalized) => [groupKey: string, params: T]
 
   /**
+   * 剔除 `route.query` 里的验证参数
+   * @param query 路由查询参数
+   * @param params 验证参数
+   *
+   * @example
+   * ```ts
+   * router.beforeEach((to) => {
+   *   if (sso.isFromSSO(to)) {
+   *     const [groupKey, params] = sso.getVerifyParams(to)
+   *     console.log('验证分组：', groupKey)
+   *     console.log('SSO 参数：', params)
+   *     return {
+   *      path: to.path,
+   *      params: to.params,
+   *      query: sso.omitVerifyParams(to.query),
+   *      replace: true,
+   *     }
+   *   }
+   * })
+   * ```
+   */
+  omitVerifyParams: (query: LocationQuery, params: any) => LocationQuery
+
+  /**
    * 跳转至单点登录页
    */
   gotoSSO: () => void
